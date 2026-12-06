@@ -1,6 +1,6 @@
 # Naru
 
-Work on your [Naru](https://naru.pub) website from a conversation with ChatGPT, Codex, or Claude.
+Work on your [Naru](https://naru.pub) website from a conversation with ChatGPT or Codex.
 Naru hosts personal websites at `<name>.naru.pub` or your own domain. With this
 plugin, your assistant can look through your site's files, edit and add pages, upload
 images, and add things visitors can use, such as a guestbook, a blog or comments,
@@ -24,9 +24,6 @@ saved with the Naru Data SDK.
 
 ## Use it
 
-For Claude, install this repository as a plugin, then connect Naru from the
-Connectors tab. For local development, use `claude --plugin-dir /path/to/plugin`.
-
 For ChatGPT and Codex, install the existing private or published Naru plugin
 and complete its OAuth connection. The public directory submission is still in
 preparation; this repository does not itself publish or authenticate the plugin.
@@ -40,33 +37,29 @@ permission that stays off unless you turn it on.
 The connector needs the Naru supporter plan. You can disconnect apps on your
 [Naru account page](https://naru.pub/account). See [Naru's MCP guide](https://naru.pub/docs/mcp).
 
-## Repository and packages
+## Repository and package
 
-- `skills/naru/`: the shared workflow and pinned Data SDK 1.1.0 reference.
-- `chatgpt/`: the ChatGPT/Codex package's own files, placed at its root when
-  packaged: `plugin.json` (portable metadata and public review cases, the
-  authoritative ChatGPT source), `mcp.json` (the server and OAuth), and
-  `assets/` (branding, kept identical to Claude's plugin icon). They sit in a
-  folder because the Claude directory refuses a root `mcp.json`.
-- `.claude-plugin/plugin.json`: Claude configuration, including the MCP server.
+- `plugin.json`: portable metadata, the listing, and public review cases. It is
+  the authoritative ChatGPT source.
+- `mcp.json`: the Naru connector and its OAuth settings.
+- `skills/naru/`: the workflow and pinned Data SDK 1.1.0 reference.
+- `assets/`: branding.
 - `docs/chatgpt-submission.md`: review status and remaining submission steps.
 
-Build both self-contained packages from the committed tree with `git archive`:
+Build the package from the committed tree with `git archive`:
 
 ```sh
-v=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' chatgpt/plugin.json)
-rm -rf dist && mkdir -p dist/chatgpt/naru
-git archive HEAD LICENSE.md README.md skills | tar -x -C dist/chatgpt/naru
-git archive HEAD:chatgpt | tar -x -C dist/chatgpt/naru
-(cd dist/chatgpt && zip -qrX ../naru-chatgpt-$v.zip naru) && rm -rf dist/chatgpt
-git archive --prefix=naru/ -o dist/naru-claude-$v.zip HEAD LICENSE.md README.md skills .claude-plugin
+v=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' plugin.json); mkdir -p dist
+git archive --prefix=naru/ -o dist/naru-chatgpt-$v.zip HEAD LICENSE README.md skills assets plugin.json mcp.json
 ```
 
-Outputs are `dist/naru-chatgpt-<version>.zip` and
-`dist/naru-claude-<version>.zip`. Generated ZIPs and recordings are not committed.
-Both manifests must use the same version. Version 1.1.0 unifies the platform
-sources and renames Claude's `edit-site` skill to `naru`. Version 1.2.0 covers
-the connector's fourteen tools and Data SDK 1.1.0.
+The output is `dist/naru-chatgpt-<version>.zip`. Generated ZIPs and recordings
+are not committed. Version 1.1.0 unified the ChatGPT and Claude sources, and
+version 1.2.0 covers the connector's fourteen tools and Data SDK 1.1.0.
+
+The Claude plugin, with the same skill, is in
+[naru-pub/plugin-claude](https://github.com/naru-pub/plugin-claude). Keep the
+two skills and versions in step.
 
 ## Data
 
@@ -82,4 +75,4 @@ conversations with your assistant. See [Naru's privacy policy](https://naru.pub/
 
 ## License
 
-MIT. See [LICENSE.md](LICENSE.md).
+MIT. See [LICENSE](LICENSE).
