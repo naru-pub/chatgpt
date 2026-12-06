@@ -58,7 +58,7 @@ are not committed. Version 1.1.0 unified the ChatGPT and Claude sources, and
 version 1.2.0 covers the connector's fourteen tools and Data SDK 1.1.0.
 
 The Claude plugin, with the same skill, is in
-[naru-pub/plugin-claude](https://github.com/naru-pub/plugin-claude). Keep the
+[naru-pub/claude](https://github.com/naru-pub/claude). Keep the
 two skills and versions in step.
 
 ## Data
