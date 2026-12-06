@@ -53,8 +53,8 @@ Build both self-contained packages from the committed tree with `git archive`:
 
 ```sh
 v=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' plugin.json); mkdir -p dist
-git archive --prefix=naru/ -o dist/naru-chatgpt-$v.zip HEAD LICENSE README.md skills assets plugin.json mcp.json
-git archive --prefix=naru/ -o dist/naru-claude-$v.zip HEAD LICENSE README.md skills .claude-plugin
+git archive --prefix=naru/ -o dist/naru-chatgpt-$v.zip HEAD LICENSE.md README.md skills assets plugin.json mcp.json
+git archive --prefix=naru/ -o dist/naru-claude-$v.zip HEAD LICENSE.md README.md skills .claude-plugin
 ```
 
 Outputs are `dist/naru-chatgpt-<version>.zip` and
@@ -77,4 +77,4 @@ conversations with your assistant. See [Naru's privacy policy](https://naru.pub/
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE.md](LICENSE.md).
