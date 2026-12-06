@@ -25,7 +25,7 @@
         "longDescription": "Work on your Naru website from ChatGPT. Read and edit pages, upload images, and add guestbooks, blogs or comments backed by your site's database with the Naru Data SDK. Connect your Naru account with OAuth and choose read-only or editing access; database documents, which can hold what your visitors wrote, are a separate permission. File changes publish immediately.",
         "privacyPolicyURL": "https://naru.pub/privacy",
         "shortDescription": "Build your personal website",
-        "supportURL": "https://github.com/naru-pub/plugin-chatgpt/issues",
+        "supportURL": "https://github.com/naru-pub/chatgpt/issues",
         "termsOfServiceURL": "https://naru.pub/policy",
         "websiteURL": "https://naru.pub/docs/mcp"
       },
@@ -104,5 +104,5 @@
   "license": "MIT",
   "name": "naru",
   "version": "1.2.0",
-  "repository": "https://github.com/naru-pub/plugin-chatgpt"
+  "repository": "https://github.com/naru-pub/chatgpt"
 }
