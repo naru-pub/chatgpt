@@ -5,7 +5,7 @@ An existing Naru supporter subscription is required; the plugin does not sell
 products, process payments, or require additional purchases. This requirement
 is recorded in review.commerce_description, not the public listing description.
 
-The root plugin.json includes five positive and three negative cases under
+chatgpt/plugin.json includes five positive and three negative cases under
 extensions.com.openai.review.test_cases. Keep these fields in the submission
 ZIP; the private package made earlier did not contain review cases.
 

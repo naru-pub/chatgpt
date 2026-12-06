@@ -43,17 +43,22 @@ The connector needs the Naru supporter plan. You can disconnect apps on your
 ## Repository and packages
 
 - `skills/naru/`: the shared workflow and pinned Data SDK 1.1.0 reference.
-- `assets/`: ChatGPT branding, kept identical to Claude's plugin icon.
-- `plugin.json` and `mcp.json`: ChatGPT/Codex portable metadata, OAuth, and
-  public review cases. The root manifest is the authoritative ChatGPT source.
+- `chatgpt/`: the ChatGPT/Codex package's own files, placed at its root when
+  packaged: `plugin.json` (portable metadata and public review cases, the
+  authoritative ChatGPT source), `mcp.json` (the server and OAuth), and
+  `assets/` (branding, kept identical to Claude's plugin icon). They sit in a
+  folder because the Claude directory refuses a root `mcp.json`.
 - `.claude-plugin/plugin.json`: Claude configuration, including the MCP server.
 - `docs/chatgpt-submission.md`: review status and remaining submission steps.
 
 Build both self-contained packages from the committed tree with `git archive`:
 
 ```sh
-v=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' plugin.json); mkdir -p dist
-git archive --prefix=naru/ -o dist/naru-chatgpt-$v.zip HEAD LICENSE.md README.md skills assets plugin.json mcp.json
+v=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' chatgpt/plugin.json)
+rm -rf dist && mkdir -p dist/chatgpt/naru
+git archive HEAD LICENSE.md README.md skills | tar -x -C dist/chatgpt/naru
+git archive HEAD:chatgpt | tar -x -C dist/chatgpt/naru
+(cd dist/chatgpt && zip -qrX ../naru-chatgpt-$v.zip naru) && rm -rf dist/chatgpt
 git archive --prefix=naru/ -o dist/naru-claude-$v.zip HEAD LICENSE.md README.md skills .claude-plugin
 ```
 
