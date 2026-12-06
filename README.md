@@ -46,7 +46,7 @@ The connector needs the Naru supporter plan. You can disconnect apps on your
 - `assets/`: ChatGPT branding, kept identical to Claude's plugin icon.
 - `plugin.json` and `mcp.json`: ChatGPT/Codex portable metadata, OAuth, and
   public review cases. The root manifest is the authoritative ChatGPT source.
-- `.claude-plugin/plugin.json` and `.mcp.json`: Claude configuration.
+- `.claude-plugin/plugin.json`: Claude configuration, including the MCP server.
 - `docs/chatgpt-submission.md`: review status and remaining submission steps.
 
 Build both self-contained packages from the committed tree with `git archive`:
@@ -54,7 +54,7 @@ Build both self-contained packages from the committed tree with `git archive`:
 ```sh
 v=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' plugin.json); mkdir -p dist
 git archive --prefix=naru/ -o dist/naru-chatgpt-$v.zip HEAD LICENSE README.md skills assets plugin.json mcp.json
-git archive --prefix=naru/ -o dist/naru-claude-$v.zip HEAD LICENSE README.md skills .claude-plugin .mcp.json
+git archive --prefix=naru/ -o dist/naru-claude-$v.zip HEAD LICENSE README.md skills .claude-plugin
 ```
 
 Outputs are `dist/naru-chatgpt-<version>.zip` and

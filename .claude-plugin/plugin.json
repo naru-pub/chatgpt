@@ -20,5 +20,11 @@
   ],
   "privacyPolicyUrl": "https://naru.pub/privacy",
   "supportUrl": "https://github.com/naru-pub/plugin/issues",
-  "termsOfServiceUrl": "https://naru.pub/policy"
+  "termsOfServiceUrl": "https://naru.pub/policy",
+  "mcpServers": {
+    "naru": {
+      "type": "http",
+      "url": "https://naru.pub/mcp"
+    }
+  }
 }

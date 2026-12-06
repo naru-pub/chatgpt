@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "naru": {
-      "type": "http",
-      "url": "https://naru.pub/mcp"
-    }
-  }
-}
