@@ -8,16 +8,16 @@ saved with the Naru Data SDK.
 
 ## What's inside
 
-- **Naru connector** (`https://naru.pub/mcp`): fourteen tools that reach the site
+- **Naru connector** (`https://naru.pub/mcp`): eighteen tools that reach the site
   of the account you connect. Changes are published as soon as they are made.
 
-  | Permission                  | Tools                                                                                     |
-  | --------------------------- | ----------------------------------------------------------------------------------------- |
-  | Anyone connected            | `get_sdk_reference`                                                                       |
-  | Read                        | `get_site`, `list_files`, `read_file`, `list_collections`                                 |
-  | Change                      | `write_file`, `move_file`, `delete_file`, `delete_folder`, `configure_collections`        |
-  | Database documents          | `list_documents`, `get_document`                                                          |
-  | Database documents + change | `set_document`, `delete_document`                                                         |
+  | Permission                  | Tools                                                                                                                                                |
+  | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | Anyone connected            | `get_sdk_reference`                                                                                                                                  |
+  | Read                        | `get_site`, `list_files`, `read_file`, `list_collections`                                                                                            |
+  | Change                      | `write_file`, `edit_file`, `import_file`, `create_upload_url`, `finish_upload`, `move_file`, `delete_file`, `delete_folder`, `configure_collections` |
+  | Database documents          | `list_documents`, `get_document`                                                                                                                     |
+  | Database documents + change | `set_document`, `delete_document`                                                                                                                    |
 
 - **`naru` skill**: how Naru sites work, how to change files without losing
   what's already there, and how to store data with the Naru Data SDK 1.1.0.
@@ -34,8 +34,10 @@ my Naru homepage” or “Make my about page match the style of the home page.�
 Database documents, which can hold what your visitors wrote, are a separate
 permission that stays off unless you turn it on.
 
-The connector needs the Naru supporter plan. You can disconnect apps on your
-[Naru account page](https://naru.pub/account). See [Naru's MCP guide](https://naru.pub/docs/mcp).
+Any Naru account can connect and work on its site's files. The site's database
+(collections and documents) needs the Naru supporter plan. You can disconnect
+apps on your [Naru account page](https://naru.pub/account). See
+[Naru's AI app guide](https://naru.pub/docs/ai).
 
 ## Repository and package
 
@@ -55,7 +57,7 @@ git archive --prefix=naru/ -o dist/naru-chatgpt-$v.zip HEAD LICENSE README.md sk
 
 The output is `dist/naru-chatgpt-<version>.zip`. Generated ZIPs and recordings
 are not committed. Version 1.1.0 unified the ChatGPT and Claude sources, and
-version 1.2.0 covers the connector's fourteen tools and Data SDK 1.1.0.
+version 1.2.0 covered the connector's tools at the time and Data SDK 1.1.0.
 
 The Claude plugin, with the same skill, is in
 [naru-pub/claude](https://github.com/naru-pub/claude). Keep the
